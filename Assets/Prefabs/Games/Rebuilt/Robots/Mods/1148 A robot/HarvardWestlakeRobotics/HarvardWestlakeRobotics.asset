@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1409438a6844eea96767966da7413b, type: 3}
+  m_Name: HarvardWestlakeRobotics
+  m_EditorClassIdentifier: 
+  teamNumber: 1148
+  teamName: Harvard Westlake Robotics
+  robotImage: {fileID: 21300000, guid: c7f381483fb41f14e935b2d6d9fec62f, type: 3}
+  mainRobot:
+    displayName: Harvard Westlake Robotics
+    robotPrefab: {fileID: 5115282033782303590, guid: c650e4bb3e9a94b0eb39c04fc16c224b,
+      type: 3}
+    mainMenuPrefab: {fileID: 1783289154956810636, guid: 747de09bf2b9d48e5a6498b51c08f965,
+      type: 3}
+    spawnSelectionPrefab: {fileID: 8414006091702446096, guid: 2acb68d299162410e9d1a05f90f8b43f,
+      type: 3}
+    preloadGamePiece: {fileID: 2886892246794840118, guid: 96adc4350dc09d942b6bf56af73710ca,
+      type: 3}
+    tutorialCards:
+    - {fileID: 5680704565169840862, guid: 86225faf2a8ec4522b7e8a751aaa935c, type: 3}
+    - {fileID: 1813949557776981935, guid: c5e7f6c551e474ea5b74162d9a9a929c, type: 3}
+    - {fileID: 2863888832404353694, guid: 0cf9563ab475543d6b9ef6be56200cc9, type: 3}
+  alternateRobots: []
