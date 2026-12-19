@@ -17,8 +17,8 @@ public class HarvardWestlakeRobotics : RebuiltRobotBase
     [SerializeField] private GenericJoint hangSlide;
     [SerializeField] private GenericJoint leftWrist;
     [SerializeField] private RollerGroup leftRollers;
-    [SerializeField] private GenericJoint rightWrist;
-    [SerializeField] private RollerGroup rightRollers;
+    // [SerializeField] private GenericJoint rightWrist;
+    // [SerializeField] private RollerGroup rightRollers;
 
     // PIDs: add serialized PidConstants here.
     [Header("Pids")]
@@ -32,20 +32,20 @@ public class HarvardWestlakeRobotics : RebuiltRobotBase
     // Runtime state: add target positions, toggles, and the auto-aim controller here.
     private float hangTarget;
     private float leftWristTarget;
-    private float rightWristTarget;
+    // private float rightWristTarget;
 
     protected override void Init()
     {
         // TODO: Set initial PIDs, targets, and toggles; initialize interpolation maps.
         hangSlide.SetPid(hangSlidePid);
         leftWrist.SetPid(wristPid);
-        rightWrist.SetPid(wristPid);
+        // rightWrist.SetPid(wristPid);
 
         hangTarget = 0f;
-        leftWristTarget = -65f;
-        rightWristTarget = -65f;
+        leftWristTarget = 0f;
+        // rightWristTarget = -65f;
 
-        Scheduler.AddSubsystems(Hang, LeftWrist, RightWrist);
+        Scheduler.AddSubsystems(Hang, LeftWrist);
         Scheduler.AddProtectedSystem(UpdateJoints);
         Scheduler.AddLateRecursive(UpdatePids);
     }
@@ -62,7 +62,7 @@ public class HarvardWestlakeRobotics : RebuiltRobotBase
         // TODO: Read ClimbAction and choose the climber target.
         if (ClimbAction)
         {
-            hangTarget = 7.5f;
+            hangTarget = 12.5f;
         }
         else
         {
@@ -75,30 +75,30 @@ public class HarvardWestlakeRobotics : RebuiltRobotBase
         // TODO: Read IntakeAction and choose the wrist target.
         if (IntakeAction)
         {
-            leftWristTarget = 0f;
+            leftWristTarget = 65f;
             leftRollers.SetRpm(-992.9f);
         }
         else
         {
-            leftWristTarget = -65f;
+            leftWristTarget = 0f;
             leftRollers.SetRpm(0f);
         }
     }
 
-    private void RightWrist()
-    {
-        // TODO: Read IntakeAction and choose the wrist target.
-        if (OuttakeAction)
-        {
-            rightWristTarget = 0f;
-            rightRollers.SetRpm(-992.9f);
-        }
-        else
-        {
-            rightWristTarget = -65f;
-            rightRollers.SetRpm(0f);
-        }
-    }
+    // private void RightWrist()
+    // {
+    //     // TODO: Read IntakeAction and choose the wrist target.
+    //     if (OuttakeAction)
+    //     {
+    //         rightWristTarget = 0f;
+    //         rightRollers.SetRpm(-992.9f);
+    //     }
+    //     else
+    //     {
+    //         rightWristTarget = -65f;
+    //         rightRollers.SetRpm(0f);
+    //     }
+    // }
 
     private void Intake()
     {
@@ -132,7 +132,7 @@ public class HarvardWestlakeRobotics : RebuiltRobotBase
         // TODO: Apply the target positions chosen by the subsystems to the joints.
         hangSlide.SetLinearTarget(hangTarget).withAxis(JointAxis.Y);
         leftWrist.SetTargetAngle(leftWristTarget).withAxis(JointAxis.Z);
-        rightWrist.SetTargetAngle(rightWristTarget).withAxis(JointAxis.Z);
+        // rightWrist.SetTargetAngle(rightWristTarget).withAxis(JointAxis.Z);
     }
 
     private void WobbleIntake()
